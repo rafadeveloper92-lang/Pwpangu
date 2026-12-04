@@ -1,0 +1,122 @@
+[gd_scene load_steps=2 format=3 uid="uid://virtctrlpangu"]
+
+[ext_resource type="Script" path="res://scripts/ui/virtual_controls.gd" id="1"]
+
+[node name="VirtualControls" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1")
+
+[node name="StickBase" type="Panel" parent="."]
+modulate = Color(1, 1, 1, 0.55)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = -236.0
+offset_right = 236.0
+offset_bottom = -36.0
+grow_vertical = 0
+
+[node name="Knob" type="Panel" parent="StickBase"]
+modulate = Color(0.95, 0.9, 0.6, 0.9)
+layout_mode = 0
+offset_left = 60.0
+offset_top = 60.0
+offset_right = 140.0
+offset_bottom = 140.0
+
+[node name="LookZone" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -420.0
+offset_top = -360.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Actions" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -360.0
+offset_top = -150.0
+offset_right = -24.0
+offset_bottom = -36.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="Skill2" type="Button" parent="Actions"]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+text = "Cura"
+
+[node name="Skill1" type="Button" parent="Actions"]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+text = "Skill"
+
+[node name="Attack" type="Button" parent="Actions"]
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 2
+text = "ATK"
+
+[node name="Utility" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -140.0
+offset_top = 120.0
+offset_right = -24.0
+offset_bottom = 280.0
+grow_horizontal = 0
+theme_override_constants/separation = 8
+
+[node name="Fly" type="Button" parent="Utility"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Voo"
+
+[node name="Jump" type="Button" parent="Utility"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Pulo"
+
+[node name="FlyUp" type="Button" parent="Utility"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "↑"
+
+[node name="FlyDown" type="Button" parent="Utility"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "↓"
+
+[connection signal="gui_input" from="StickBase" to="." method="_on_stick_gui_input"]
+[connection signal="gui_input" from="LookZone" to="." method="_on_look_gui_input"]
+[connection signal="pressed" from="Actions/Attack" to="." method="_on_attack_pressed"]
+[connection signal="pressed" from="Actions/Skill1" to="." method="_on_skill1_pressed"]
+[connection signal="pressed" from="Actions/Skill2" to="." method="_on_skill2_pressed"]
+[connection signal="pressed" from="Utility/Fly" to="." method="_on_fly_pressed"]
+[connection signal="pressed" from="Utility/Jump" to="." method="_on_jump_pressed"]
+[connection signal="button_down" from="Utility/FlyUp" to="." method="_on_fly_up_button_down"]
+[connection signal="button_up" from="Utility/FlyUp" to="." method="_on_fly_up_button_up"]
+[connection signal="button_down" from="Utility/FlyDown" to="." method="_on_fly_down_button_down"]
+[connection signal="button_up" from="Utility/FlyDown" to="." method="_on_fly_down_button_up"]
