@@ -1,0 +1,26 @@
+# Godot
+.godot/
+*.translation
+export.cfg
+.import/
+
+# Builds
+build/*.apk
+build/*.aab
+build/*.idsig
+build/pangu-linux*
+!build/.gitkeep
+
+# OS / IDE
+.DS_Store
+*.swp
+.idea/
+.vscode/
+*.tmp
+
+# Android local
+local.properties
+*.iml
+
+# Secrets (keep debug keystore for CI convenience; never commit release keys)
+android/release.keystore
